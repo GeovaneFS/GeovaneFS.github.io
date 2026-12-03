@@ -51,6 +51,9 @@ html[lang=pt-BR] [data-l=en],html[lang=en] [data-l=pt]{display:none!important}
 @media(max-width:600px){.id{gap:16px;margin-top:18px}.id img{width:92px;height:92px}.id p{font-size:1rem;line-height:1.4}nav{gap:12px;font-size:16px}}
 #links{display:flex;gap:18px;margin:28px 0 0}footer a.ico{display:grid;place-items:center;width:62px;height:62px;margin:0;border-radius:50%;background:var(--bg);color:var(--y);transition:transform .2s,background .2s,color .2s}
 .ico svg{width:30px;height:30px}footer a.ico:hover,footer a.ico:focus-visible{transform:translateY(-5px);background:var(--ink);color:var(--bg)}
+details.more{border:0;padding:0}details.more summary{display:inline-block;padding:3px 18px;border:1.5px solid var(--mute);border-radius:30px;margin-bottom:18px}
+details.more summary span+span{margin:0}details.more p{color:var(--ink);margin:0 0 1em;max-width:none}details.more[open] summary{display:none}
+#sobre .about p:first-of-type{margin-top:0}
 </style>
 </head>
 <body>
@@ -69,11 +72,13 @@ html[lang=pt-BR] [data-l=en],html[lang=en] [data-l=pt]{display:none!important}
 <h2><span data-l="pt">Quem sou</span><span data-l="en">About me</span></h2>
 <div>
 <p data-l="pt">Sou engenheiro ambiental e sanitarista pela UFLA e especialista em Engenharia de Segurança do Trabalho pela PUC Minas. Atualmente curso o bacharelado e o mestrado em Estatística na UFLA.</p>
+<p data-l="en">I hold a degree in Environmental and Sanitary Engineering from UFLA and a specialisation in Occupational Safety Engineering from PUC Minas. I am currently studying for a BSc and an MSc in Statistics at UFLA.</p>
+<details class="more"><summary><span data-l="pt">Ler mais</span><span data-l="en">Read more</span></summary>
 <p data-l="pt">Trabalho com dados reais, que quase sempre chegam incompletos, desbalanceados ou distribuídos no espaço. Minha pesquisa envolve simulação de Monte Carlo, classificação de eventos raros, calibração de probabilidades e modelagem espaço-temporal com R-INLA, GAMLSS e krigagem. São técnicas transferíveis para qualquer área em que as decisões exijam quantificar a incerteza com rigor.</p>
 <p data-l="pt">Com mais de seis anos de experiência prévia em engenharia, em consultoria técnica e com dados do setor público, programo em R e Python com foco em código limpo, interpretabilidade e análises que outras pessoas consigam entender e reproduzir.</p>
-<p data-l="en">I hold a degree in Environmental and Sanitary Engineering from UFLA and a specialisation in Occupational Safety Engineering from PUC Minas. I am currently studying for a BSc and an MSc in Statistics at UFLA.</p>
 <p data-l="en">I work with real data, which almost always arrives incomplete, imbalanced or spread across space. My research involves Monte Carlo simulation, rare-event classification, probability calibration and spatio-temporal modelling with R-INLA, GAMLSS and kriging. These techniques transfer to any field where decisions require rigorous uncertainty quantification.</p>
 <p data-l="en">With more than six years of previous engineering experience, in technical consulting and with public-sector data, I programme in R and Python with a focus on clean code, interpretability and analyses that others can understand and reproduce.</p>
+</details>
 </div></div></section>
 
 <section id="habilidades" class="demo"><div class="wrap">
