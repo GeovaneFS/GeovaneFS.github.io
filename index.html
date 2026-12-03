@@ -77,7 +77,7 @@ html[lang=pt-BR] [data-l=en],html[lang=en] [data-l=pt]{display:none!important}
 </div></div></section>
 
 <section id="habilidades" class="demo"><div class="wrap">
-<h2><span data-l="pt">Ferramentas em ação</span><span data-l="en">Tools in action</span></h2>
+<h2><span data-l="pt">Ferramentas que eu uso</span><span data-l="en">Tools I use</span></h2>
 <div id="tabs"></div>
 <p id="desc"></p>
 <div class="split"><pre><code id="code"></code></pre>
@@ -165,7 +165,7 @@ else{const P=(i,j)=>[40+i*64+(j%2)*32+14*rnd(i*13+j),30+j*60+14*rnd(i+j*17)];for
 for(const tri of [[a,b,j%2?d:c],j%2?[a,c,d]:[b,d,c]]){v.fillStyle=col(m((tri[0][0]+tri[1][0]+tri[2][0])/2160,(tri[0][1]+tri[1][1]+tri[2][1])/1440));v.strokeStyle='#0a1b21';v.beginPath();tri.forEach((p,k)=>v[k?'lineTo':'moveTo'](...p));v.closePath();v.fill();v.stroke()}}}}
 function bars(names,vals,signed){names.forEach((n,i)=>{const y=60+i*80,w=vals[i]*(signed?220:420);text(n,40,y+28);v.fillStyle=w<0?T:C;v.fillRect(signed?420:180,y,w,42)});if(signed){v.fillStyle=I;v.fillRect(419,40,2,400)}}
 const S=[
-{n:['Geoestatística','Geostatistics'],d:['terra e sf para dados espaciais; gstat para variograma e krigagem.','terra and sf for spatial data; gstat for variograms and kriging.'],cap:['Superfície interpolada a partir de pontos amostrais','Surface interpolated from sample points'],
+{n:['Geoestatística','Geostatistics'],d:['Mapeio variáveis ambientais onde não há medição, como a temperatura máxima, combinando estações, altitude e NDVI com terra, sf e gstat.','I map environmental variables where there are no measurements, such as maximum temperature, combining stations, altitude and NDVI with terra, sf and gstat.'],cap:['Superfície interpolada a partir de pontos amostrais','Surface interpolated from sample points'],
 code:`library(sf)
 library(terra)
 library(gstat)
@@ -177,7 +177,7 @@ mod <- fit.variogram(vg, vgm("Sph"))
 # krigagem com deriva externa
 ked <- krige(tmax ~ alt, estacoes,
              newdata = grade, model = mod)`,f:t=>map(t)},
-{n:['INLA','INLA'],d:['Modelos bayesianos espaciais com malha SPDE.','Bayesian spatial models on an SPDE mesh.'],cap:['Campo espacial sobre a malha triangular','Spatial field on a triangular mesh'],
+{n:['INLA','INLA'],d:['Com R-INLA, modelo fenômenos que variam no espaço e no tempo e entrego cada estimativa com a sua incerteza.','With R-INLA, I model phenomena that vary in space and time and report each estimate with its uncertainty.'],cap:['Campo espacial sobre a malha triangular','Spatial field on a triangular mesh'],
 code:`library(INLA)
 
 mesh <- fmesher::fm_mesh_2d(loc = coords,
@@ -193,7 +193,7 @@ stk <- inla.stack(data = list(y = y),
 fit <- inla(y ~ 0 + b0 + f(s, model = spde),
   data = inla.stack.data(stk),
   control.predictor = list(A = inla.stack.A(stk)))`,f:t=>map(t,true)},
-{n:['GAMLSS','GAMLSS'],d:['Modela a média e também a dispersão da resposta.','Models the spread of the response, not only its mean.'],cap:['A média e a faixa de variação mudam juntas','Mean and spread change together'],
+{n:['GAMLSS','GAMLSS'],d:['Uso quando a média não conta a história toda: no meu estudo sobre calor e internações renais, modelo também a variabilidade.','I use it when the mean does not tell the whole story: in my study on heat and kidney admissions, I model variability too.'],cap:['A média e a faixa de variação mudam juntas','Mean and spread change together'],
 code:`library(gamlss)
 
 fit <- gamlss(y ~ pb(x),
@@ -202,7 +202,7 @@ fit <- gamlss(y ~ pb(x),
 
 centiles(fit, xvar = dados$x)
 wp(fit)  # diagnóstico dos resíduos`,f:t=>{const m=u=>250-90*Math.sin(u*5+t*.4),sd=u=>20+75*u;for(let i=0;i<130;i++){const u=rnd(i),z=(rnd(i+7)+rnd(i+31)+rnd(i+53)-1.5)*2;dot(40+640*u,m(u)+z*sd(u),4,T)}line(m,Y,5);line(u=>m(u)-1.6*sd(u),C,2);line(u=>m(u)+1.6*sd(u),C,2)}},
-{n:['SHAP','SHAP'],d:['Mostra quanto cada variável empurra uma previsão.','Shows how much each variable pushes a prediction.'],cap:['Vermelho aumenta a previsão, verde reduz','Red raises the prediction, green lowers it'],
+{n:['SHAP','SHAP'],d:['Abro a caixa-preta do modelo e mostro quais variáveis pesaram em cada previsão.','I open up the black box and show which variables drove each prediction.'],cap:['Vermelho aumenta a previsão, verde reduz','Red raises the prediction, green lowers it'],
 code:`import shap
 from xgboost import XGBClassifier
 
@@ -213,7 +213,7 @@ values = explainer(X)
 
 shap.plots.waterfall(values[0])
 shap.plots.beeswarm(values)`,f:t=>{const q=Math.min((t%6)/1.5,1);bars(['x1','x2','x3','x4','x5'],[.9,-.6,.45,-.25,.12].map(a=>a*q),true)}},
-{n:['LIME','LIME'],d:['Explica um caso com um modelo simples ao redor dele.','Explains one case with a simple model fitted around it.'],cap:['Reta local aproximando uma fronteira curva','A local line approximating a curved boundary'],
+{n:['LIME','LIME'],d:['Explico caso a caso, para que quem decide entenda por que o modelo deu aquela resposta.','I explain case by case, so decision-makers understand why the model gave that answer.'],cap:['Reta local aproximando uma fronteira curva','A local line approximating a curved boundary'],
 code:`from lime.lime_tabular import LimeTabularExplainer
 
 explainer = LimeTabularExplainer(
@@ -224,7 +224,7 @@ explainer = LimeTabularExplainer(
 exp = explainer.explain_instance(
     X_test.values[0], model.predict_proba)
 exp.as_list()`,f:t=>{const b=u=>240+120*Math.sin(u*6);for(let i=0;i<150;i++){const u=rnd(i),y=30+420*rnd(i+300);dot(40+640*u,y,5,y<b(u)?C:T)}line(b,I);const u=.5+.3*Math.sin(t*.5),x=40+640*u,y=b(u),k=720*Math.cos(u*6)/640;dot(x,y,11,Y);v.strokeStyle=Y;v.lineWidth=5;v.beginPath();v.moveTo(x-100,y-100*k);v.lineTo(x+100,y+100*k);v.stroke()}},
-{n:['Machine learning','Machine learning'],d:['scikit-learn e XGBoost, com validação cruzada.','scikit-learn and XGBoost, with cross-validation.'],cap:['Cinco partições: cada uma é teste uma vez','Five folds: each one is the test set once'],
+{n:['Machine learning','Machine learning'],d:['Construo e valido modelos de classificação com scikit-learn e XGBoost, com atenção especial a eventos raros.','I build and validate classification models with scikit-learn and XGBoost, paying special attention to rare events.'],cap:['Cinco partições: cada uma é teste uma vez','Five folds: each one is the test set once'],
 code:`from sklearn.model_selection import (
     StratifiedKFold, cross_val_score)
 from xgboost import XGBClassifier
@@ -234,7 +234,7 @@ cv = StratifiedKFold(5, shuffle=True,
 scores = cross_val_score(
     XGBClassifier(), X, y, cv=cv,
     scoring="average_precision")`,f:t=>{const a=Math.floor(t)%5;for(let r=0;r<5;r++)for(let k=0;k<5;k++){v.fillStyle=k==r?(r==a?Y:C):T;v.globalAlpha=r==a?1:.35;v.fillRect(60+k*122,50+r*80,112,55)}v.globalAlpha=1}},
-{n:['Relatórios','Reporting'],d:['tidyverse e Quarto: do dado bruto ao documento reprodutível.','tidyverse and Quarto: from raw data to a reproducible document.'],cap:['Resumo por grupo gerado pelo código','Group summary produced by the code'],
+{n:['Relatórios','Reporting'],d:['Entrego análises que você consegue conferir e refazer: do dado bruto ao relatório, com tidyverse e Quarto.','I deliver analyses you can check and rerun: from raw data to report, with tidyverse and Quarto.'],cap:['Resumo por grupo gerado pelo código','Group summary produced by the code'],
 code:`library(tidyverse)
 
 dados |>
